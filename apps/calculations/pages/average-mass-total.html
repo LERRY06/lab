@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Average Mass</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Average Mass, Total, mg</h1>
+        </header>
+
+        <!-- CARD 1 -->
+        
+<section class="card">
+    <div class="card-header">
+        <h2>Average Mass</h2>
+    </div>
+
+    <div class="standard-grid">
+
+        <!-- COLUMN 1: FIXED FIELDS -->
+        <div class="standard-column">
+
+            <div id="mFields">
+                <div class="field">
+                    <label>Total Mass, mg</label>
+                    <input id="totalMass" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>N tb</label>
+                    <input id="N" type="number" step="any" placeholder="0.00">
+                </div>
+            </div>  
+        </div>
+    </div>
+</section>
+
+<div class="calculate-container">
+    <button type="button"
+            class="calculate-btn"
+            onclick="calculateAssay()">
+        Calculate
+    </button>
+</div>
+
+<!-- CARD 3 -->
+<section class="card" id="additionalCard" hidden>
+
+    <div class="card-header">
+        <h2>Results for Average Mass</h2>
+    </div>
+
+    <div class="additional-fields">
+        <div class="field">
+            <label>Average Mass, mg</label>
+            <input id="avgMassOfN" type="number" step="any" readonly>
+        </div>
+    </div>
+</section>
+
+    </main>
+    <script src="../js/defaults.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/calculationsAverageMassTotal.js"></script>
+    
+</body>
+</html>

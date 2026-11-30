@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Average Mass</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Average Mass, 20 tb, mg</h1>
+        </header>
+
+        <!-- CARD 1 -->
+        
+<section class="card">
+    <div class="card-header">
+        <h2>Average Mass</h2>
+    </div>
+
+    <div class="standard-grid">
+
+        <!-- COLUMN 1: FIXED FIELDS -->
+        <div class="standard-column">
+
+            <div id="mFields">
+                <div class="field">
+                    <label>m 1, mg</label>
+                    <input id="m1" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 2, mg</label>
+                    <input id="m2" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 3, mg</label>
+                    <input id="m3" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 4, mg</label>
+                    <input id="m4" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 5, mg</label>
+                    <input id="m5" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 6, mg</label>
+                    <input id="m6" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 7, mg</label>
+                    <input id="m7" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 8, mg</label>
+                    <input id="m8" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 9, mg</label>
+                    <input id="m9" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 10, mg</label>
+                    <input id="m10" type="number" step="any" placeholder="0.00">
+                </div>
+            </div>  
+        </div>
+
+        <!-- COLUMN 2: FIXED FIELDS -->
+        <div class="standard-column">
+
+            <div id="mFields">
+                <div class="field">
+                    <label>m 11, mg</label>
+                    <input id="m11" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 12, mg</label>
+                    <input id="m12" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 13, mg</label>
+                    <input id="m13" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 14, mg</label>
+                    <input id="m14" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 15, mg</label>
+                    <input id="m15" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 16, mg</label>
+                    <input id="m16" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 17, mg</label>
+                    <input id="m17" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 18, mg</label>
+                    <input id="m18" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 19, mg</label>
+                    <input id="m19" type="number" step="any" placeholder="0.00">
+                </div>
+                <div class="field">
+                    <label>m 20, mg</label>
+                    <input id="m20" type="number" step="any" placeholder="0.00">
+                </div>
+            </div>  
+        </div>
+    </div>
+</section>
+
+<div class="calculate-container">
+    <button type="button"
+            class="calculate-btn"
+            onclick="calculateAssay()">
+        Calculate
+    </button>
+</div>
+
+<!-- CARD 3 -->
+<section class="card" id="additionalCard" hidden>
+
+    <div class="card-header">
+        <h2>Results for Average Mass</h2>
+    </div>
+
+    <div class="additional-fields">
+        <div class="field">
+            <label>Average Mass, mg</label>
+            <input id="avgMassOfN" type="number" step="any" placeholder="0.00" readonly>
+        </div>
+        <div class="field">
+            <label>Min, %</label>
+            <input id="Min" type="number" step="any" placeholder="0.00" readonly>
+        </div>
+        <div class="field">
+            <label>Max, %</label>
+            <input id="Max" type="number" step="any" placeholder="0.00" readonly>
+        </div>
+    </div>
+</section>
+
+<section class="card" id="resultsCard" hidden>
+    <div class="card-header">
+        <h2>Results</h2>
+    </div>
+    <div class="table-responsive">
+    <table class="results-table">
+        <thead>
+            <tr>
+                <th>Total Mass, mg</th>
+                <th>N tb</th>
+                <th>Average Mass, mg</th>
+                <th>Min Mass, mg</th>
+                <th>Min Mass, %</th>
+                <th>Max Mass, mg</th>
+                <th>Max Mass, %</th>
+            </tr>
+        </thead>
+
+        <tbody id="assayResultsBody"></tbody>
+    </table>
+    </div>
+
+</section>
+    </main>
+    <script src="../js/defaults.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/calculationsAverageMass.js"></script>
+    </body>
+</html>

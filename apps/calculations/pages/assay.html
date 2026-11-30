@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assay</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="page-header">
+            <h1>Assay</h1>
+        </header>
+
+        <!-- CARD 1 -->
+        
+<section class="card">
+    <div class="card-header">
+        <h2>Standard</h2>
+    </div>
+
+    <div class="standard-grid">
+
+        <!-- COLUMN 1: FIXED FIELDS -->
+        <div class="standard-column">
+
+            <div class="field">
+                <label>m Standard, mg</label>
+                <input id="standardM" type="number" step="any" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Assay, %</label>
+                <input id="standardAssay" type="number" step="any" value="100" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>LoD, %</label>
+                <input id="standardLoD" type="number" step="any" value="0" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label>Dilution</label>
+                <input id="standardDilution" type="number" step="any" value="1" placeholder="0.00">
+            </div>
+
+        </div>
+
+        <!-- COLUMN 2: DYNAMIC AREA FIELDS -->
+        <div class="standard-column">
+
+            <div id="areaFields">
+
+                <div class="field">
+                    <label>Area 1</label>
+                    <input id="standardArea1" type="number" step="any" placeholder="0.00">
+                </div>
+
+                <div class="field">
+                    <label>Area 2</label>
+                    <input id="standardArea2" type="number" step="any" placeholder="0.00">
+                </div>
+
+                <div class="field">
+                    <label>Area 3</label>
+                    <input id="standardArea3" type="number" step="any" placeholder="0.00">
+                </div>
+
+            </div>
+
+    <div class="area-buttons">      
+<button type="button" class="add-area-btn" onclick="addArea()">
+    + Добави Area
+</button>
+
+<button type="button"
+        class="delete-area-btn"
+        id="deleteStandardAreaBtn"
+        onclick="deleteArea()"
+        hidden>
+    − Изтрий Area
+</button></div>  
+
+
+        </div>
+
+    </div>
+</section>
+
+
+        <!-- CARD 2 -->
+        <section class="card">
+    <div class="card-header">
+        <h2>Samples</h2>
+    </div>
+
+  
+<div class="samples-grid">
+
+    <!-- COLUMN 1 -->
+    <div class="samples-column">
+
+        <div class="field">
+            <label>Label Content, mg</label>
+            <input id="sampleLabelContent" type="number" step="any" placeholder="0.00">
+        </div>
+
+        <div class="field">
+            <label>Average Weight, mg</label>
+            <input id="sampleAverageWeight" type="number" step="any" placeholder="0.00">
+        </div>
+
+        <div class="field">
+            <label>Dilution</label>
+            <input id="sampleDilution" type="number" step="any" value="1"  placeholder="0.00">
+        </div>
+
+        <div id="sampleMFields">
+
+            <div class="field">
+                <label for="sampleM1">m 1, mg</label>
+                <input id="sampleM1"
+           type="number"
+           step="any"
+           value="0"
+           placeholder="0.00">
+            </div>
+
+        </div>
+
+        <div class="area-buttons">            
+        <button type="button" class="add-area-btn"
+            onclick="addSampleM()">
+            + Добави m
+        </button>
+
+        
+<button type="button"
+        class="delete-area-btn"
+        id="deleteSampleMBtn"
+        onclick="deleteSampleM()"
+        hidden>
+    − Изтрий m
+</button>
+        </div>
+
+
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="samples-column">
+
+        <div class="field">
+            <label>M 1, g/mol</label>
+            <input id="sampleMolarMass1" type="number" step="any" value="1" placeholder="0.00">
+        </div>
+
+        <div class="field">
+            <label>M 2, g/mol</label>
+            <input id="sampleMolarMass2" type="number" step="any" value="1" placeholder="0.00">
+        </div>
+
+        <div class="samples-offset"></div>
+
+        <div id="sampleAreaFields">
+
+            <div class="field">
+    <label for="sampleArea1">Area 1</label>
+    <input id="sampleArea1"
+           type="number"
+           step="any"
+           value="0"
+           placeholder="0.00">
+</div>
+
+        </div>
+<div class="area-buttons">
+        <button type="button" class="add-area-btn"
+            onclick="addSampleArea()">
+            + Добави Area
+        </button>
+
+        
+<button type="button"
+        class="delete-area-btn"
+        id="deleteSampleAreaBtn"
+        onclick="deleteSampleArea()"
+        hidden>
+    − Изтрий Area
+</button>
+</div>
+
+
+    </div>
+
+</div>
+
+</section>
+
+<div class="calculate-container">
+    <button type="button"
+            class="calculate-btn"
+            onclick="calculateAssay()">
+        Calculate
+    </button>
+</div>
+
+<section class="card" id="resultsCard" hidden>
+
+    <div class="card-header">
+        <h2>Results</h2>
+    </div>
+<div class="table-responsive">
+    <table class="results-table">
+        <thead>
+            <tr>
+                <th>Sample</th>
+                <th>m</th>
+                <th>Area</th>
+                <th>Assay, mg</th>
+                <th>Assay, %</th>
+                <th>Assay, mg, as</th>
+                <th>Assay, %, as</th>
+                <th>Formula</th>
+            </tr>
+        </thead>
+
+        <tbody id="assayResultsBody"></tbody>
+    </table>
+    </div>
+        <div id="formulaCard" class="formula-card" hidden>
+    <div class="formula-header">
+        <h3 id="formulaTitle">Formula</h3>
+        <button type="button" onclick="closeFormula()">✕</button>
+    </div>
+
+    <div id="formulaContent"></div>
+</div>
+
+</section>
+    </main>
+
+    <script src="../js/defaults.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/calculationsAssay.js"></script>
+    <script src="../js/assay.js"></script>
+        </body>
+        </html>

@@ -106,6 +106,12 @@ const routeMap = {
     '/education-types': 'apps/word-register/dist/education-types.html',
     '/add-education-type': 'apps/word-register/dist/add-education-type.html',
     '/word-register': 'apps/word-register/dist/word-register.html',
+    '/average-mass-total': 'apps/calculations/pages/average-mass-total.html',
+    '/average-mass-10': 'apps/calculations/pages/average-mass-10.html',
+    '/average-mass-20': 'apps/calculations/pages/average-mass-20.html',
+    '/assay': 'apps/calculations/pages/assay.html',
+    '/dissolution': 'apps/calculations/pages/dissolution.html',
+    '/uniformity': 'apps/calculations/pages/uniformity.html',
     '/bulls-and-cows': 'apps/bulls-and-cows/index.html',
 };
 
