@@ -102,9 +102,78 @@ function startNewGame() {
 
     attempts = 0;
     gameOver = false;
+    history = [];
+
+    saveGame();
 
 }
 
+// ========================================
+// 6.1 SAVE AND LOAD GAME
+// ========================================
+
+const GAME_STORAGE_KEY = "bullsCurrentGame";
+
+let history = [];
+
+function saveGame() {
+
+    const gameState = {
+        secretNumber,
+        attempts,
+        gameOver,
+        history
+    };
+
+    localStorage.setItem(
+        GAME_STORAGE_KEY,
+        JSON.stringify(gameState)
+    );
+
+}
+
+
+function loadGame() {
+
+    const savedGame = localStorage.getItem(
+        GAME_STORAGE_KEY
+    );
+
+    if (!savedGame) {
+        return false;
+    }
+
+    try {
+
+        const gameState = JSON.parse(savedGame);
+
+        if (
+            !/^[1-9]\d{3}$/.test(gameState.secretNumber) ||
+            new Set(gameState.secretNumber).size !== DIGIT_COUNT ||
+            !Number.isInteger(gameState.attempts) ||
+            gameState.attempts < 0 ||
+            typeof gameState.gameOver !== "boolean" ||
+            !Array.isArray(gameState.history)
+        ) {
+            return false;
+        }
+
+        secretNumber = gameState.secretNumber;
+        attempts = gameState.attempts;
+        gameOver = gameState.gameOver;
+        history = gameState.history;
+
+        return true;
+
+    } catch (error) {
+
+        console.error("Error loading game:", error);
+
+        return false;
+
+    }
+
+}
 
 // ========================================
 // 7. CHECK GUESS
@@ -162,6 +231,12 @@ function validateGuess(guess) {
 // ========================================
 
 function addGuessToHistory(guess, result) {
+
+    history.push({
+        guess,
+        bulls: result.bulls,
+        cows: result.cows
+    });
 
     const emptyMessage =
         historyList.querySelector(".empty-history");
@@ -272,6 +347,8 @@ guessForm.addEventListener("submit", function(event) {
 
     addGuessToHistory(guess, result);
 
+    saveGame();
+
     // Проверка за победа
 
     if (result.bulls === DIGIT_COUNT) {
@@ -296,6 +373,8 @@ guessForm.addEventListener("submit", function(event) {
 
     guessInput.value = "";
 
+    saveGame();
+
     if (!gameOver) {
         guessInput.focus();
     }
@@ -309,20 +388,16 @@ guessForm.addEventListener("submit", function(event) {
 
 function resetGameInterface() {
 
-    // Възстановяваме въпросителните знаци
-document.querySelectorAll(".secret-digits span").forEach(digit => {
-    digit.textContent = "?";
-});
+    document.querySelectorAll(".secret-digits span").forEach(digit => {
+        digit.textContent = "?";
+    });
 
-    attempts = 0;
-    gameOver = false;
-
-    attemptCountElement.textContent = "0";
+    attemptCountElement.textContent = attempts;
 
     guessInput.value = "";
-    guessInput.disabled = false;
+    guessInput.disabled = gameOver;
 
-    guessButton.disabled = false;
+    guessButton.disabled = gameOver;
 
     validationMessage.textContent = "";
     validationMessage.style.color = "";
@@ -337,10 +412,82 @@ document.querySelectorAll(".secret-digits span").forEach(digit => {
 
     gameBoard.classList.remove("victory");
 
-    guessInput.focus();
+}
+
+function restoreGameInterface() {
+
+    console.log("RESTORE GAME:", {
+    secretNumber,
+    attempts,
+    gameOver,
+    historyLength: history.length
+});
+    resetGameInterface();
+
+    attemptCountElement.textContent = attempts;
+
+    historyList.innerHTML = "";
+
+    if (history.length === 0) {
+
+        historyList.innerHTML = `
+            <p class="empty-history">
+                Все още няма направени опити.
+            </p>
+        `;
+
+    } else {
+
+        history.forEach((item, index) => {
+
+            const row = document.createElement("div");
+
+            row.className = "history-row";
+
+            row.innerHTML = `
+                <span>${index + 1}</span>
+                <span class="guess-number">${item.guess}</span>
+                <span class="bulls-result">${item.bulls}</span>
+                <span class="cows-result">${item.cows}</span>
+            `;
+
+            historyList.prepend(row);
+
+        });
+
+    }
+
+    // Ако играта е приключила
+    if (gameOver) {
+
+        guessButton.disabled = true;
+        guessInput.disabled = true;
+
+        showVictoryScreen();
+
+        validationMessage.textContent =
+            `Поздравления! Позна числото за ${attempts} опита!`;
+
+        validationMessage.style.color = "var(--bull-color)";
+
+    }
 
 }
 
+function prepareNewGameInterface() {
+
+    attempts = 0;
+    gameOver = false;
+    history = [];
+
+    resetGameInterface();
+
+    guessInput.disabled = false;
+    guessButton.disabled = false;
+
+    guessInput.focus();
+
+}
 
 // ========================================
 // 14. NEW GAME BUTTON
@@ -350,7 +497,7 @@ newGameButton.addEventListener("click", function() {
 
     startNewGame();
 
-    resetGameInterface();
+    prepareNewGameInterface();
 
 });
 
@@ -363,7 +510,9 @@ restartButton.addEventListener("click", function() {
 
     // Запазваме тайното число
 
-    resetGameInterface();
+    prepareNewGameInterface();
+
+    saveGame();
 
 });
 
@@ -376,7 +525,7 @@ victoryNewGameButton.addEventListener("click", function() {
 
     startNewGame();
 
-    resetGameInterface();
+    prepareNewGameInterface();
 
 });
 
@@ -429,4 +578,12 @@ themeToggle.addEventListener("click", function() {
 
 updateBestScore();
 
-startNewGame();
+if (loadGame()) {
+
+    restoreGameInterface();
+
+} else {
+
+    startNewGame();
+
+}

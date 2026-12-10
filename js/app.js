@@ -28,41 +28,6 @@ document.querySelectorAll(".has-submenu > a").forEach(link => {
 
 });
 
-// Active menu and iframe navigation
-document.querySelectorAll(
-    '.sidebar-menu a[target="contentFrame"]'
-).forEach(link => {
-
-    link.addEventListener("click", () => {
-
-        // Remove previous active state
-        document.querySelectorAll(".menu-item").forEach(item => {
-            item.classList.remove("active");
-        });
-
-        // Activate clicked menu item
-        const parent = link.closest(".menu-item");
-
-        if (parent) {
-            parent.classList.add("active");
-
-            // Keep parent submenu open
-            const submenuParent = parent.closest(".has-submenu");
-
-            if (submenuParent) {
-                submenuParent.classList.add("open");
-            }
-        }
-
-        // Close sidebar on mobile
-        if (window.innerWidth <= 768) {
-            wrapper.classList.remove("mobile-open");
-        }
-
-    });
-
-});
-
 // Search menu
 const searchInput = document.querySelector(".sidebar-search input");
 
@@ -93,12 +58,14 @@ searchInput.addEventListener("input", () => {
 // URL ROUTING FOR IFRAME APPLICATIONS
 // =====================================
 
+
 const contentFrame = document.getElementById('contentFrame');
 
 const routeMap = {
     '/dashboard': 'pages/dashboard.html',
     '/tasks': 'apps/to-do-list/index.html',
     '/excel-to-word': 'apps/excel-to-word/index.html',
+    '/employee-files': 'apps/word-register/dist/word-register.html',
     '/employees': 'apps/word-register/dist/employees.html',
     '/add-employee': 'apps/word-register/dist/add-employee.html',
     '/educations': 'apps/word-register/dist/educations.html',
@@ -106,64 +73,395 @@ const routeMap = {
     '/education-types': 'apps/word-register/dist/education-types.html',
     '/add-education-type': 'apps/word-register/dist/add-education-type.html',
     '/word-register': 'apps/word-register/dist/word-register.html',
+    '/tablets': 'apps/calculations/pages/dashboard.html',
     '/average-mass-total': 'apps/calculations/pages/average-mass-total.html',
     '/average-mass-10': 'apps/calculations/pages/average-mass-10.html',
     '/average-mass-20': 'apps/calculations/pages/average-mass-20.html',
     '/assay': 'apps/calculations/pages/assay.html',
     '/dissolution': 'apps/calculations/pages/dissolution.html',
     '/uniformity': 'apps/calculations/pages/uniformity.html',
-    '/bulls-and-cows': 'apps/bulls-and-cows/index.html',
+    '/bulls-and-cows': 'apps/bulls-and-cows/index.html'
 };
 
-// Зареждане на приложение
-function loadRoute(route, updateHistory = true) {
 
-    const file = routeMap[route];
 
-    if (!file) return;
+const routeConfig = {
+    '/dashboard': {
+        title: 'Dashboard',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' }
+        ]
+    },
 
-    contentFrame.src = file;
+    '/tasks': {
+        title: 'Tasks',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Tasks' }
+        ]
+    },
 
+    '/excel-to-word': {
+        title: 'Excel to Word',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Excel to Word' }
+        ]
+    },
+
+    '/employees': {
+        title: 'Employees',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Employee Files', route: '/word-register' },
+            { label: 'Employees' }
+        ]
+    },
+
+    '/add-employee': {
+        title: 'Add Employee',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Employee Files', route: '/word-register' },
+            { label: 'Add Employee' }
+        ]
+    },
+
+    '/educations': {
+        title: 'Educations',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Employee Files', route: '/word-register' },
+            { label: 'Educations' }
+        ]
+    },
+
+    '/add-education': {
+        title: 'Add Education',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Employee Files', route: '/word-register' },
+            { label: 'Add Education' }
+        ]
+    },
+
+    '/education-types': {
+        title: 'Education Types',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Employee Files', route: '/word-register' },
+            { label: 'Education Types' }
+        ]
+    },
+
+    '/add-education-type': {
+        title: 'Add Education Type',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Employee Files', route: '/word-register' },
+            { label: 'Add Education Type' }
+        ]
+    },
+
+    '/word-register': {
+        title: 'Create File',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Employee Files', route: '/word-register' },
+            { label: 'Create File' }
+        ]
+    },
+
+    '/tablets': {
+        title: 'Tablets',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Tablets' }
+        ]
+    },
+
+    '/average-mass-total': {
+        title: 'Average Mass - Total',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Tablets', route: '/tablets' },
+            { label: 'Average Mass' },
+            { label: 'Total' }
+        ]
+    },
+
+    '/average-mass-10': {
+        title: 'Average Mass - 10',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Tablets', route: '/tablets' },
+            { label: 'Average Mass' },
+            { label: '10' }
+        ]
+    },
+
+    '/average-mass-20': {
+        title: 'Average Mass - 20',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Tablets', route: '/tablets' },
+            { label: 'Average Mass' },
+            { label: '20' }
+        ]
+    },
+
+    '/assay': {
+        title: 'Assay',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Tablets', route: '/tablets' },
+            { label: 'Assay' }
+        ]
+    },
+
+    '/dissolution': {
+        title: 'Dissolution',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Tablets', route: '/tablets' },
+            { label: 'Dissolution' }
+        ]
+    },
+
+    '/uniformity': {
+        title: 'Uniformity',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Tablets', route: '/tablets' },
+            { label: 'Uniformity' }
+        ]
+    },
+
+    '/bulls-and-cows': {
+        title: 'Bulls and Cows',
+        breadcrumb: [
+            { label: 'Dashboard', route: '/dashboard' },
+            { label: 'Bulls and Cows' }
+        ]
+    }
+};
+
+
+function updateBreadcrumb(route) {
+
+    const container = document.getElementById('breadcrumb');
+    const config = routeConfig[route];
+
+    if (!container || !config) return;
+
+    container.replaceChildren();
+
+    config.breadcrumb.forEach((item, index) => {
+
+        if (index > 0) {
+
+            const separator = document.createElement('span');
+
+            separator.className = 'breadcrumb-separator';
+            separator.textContent = '/';
+
+            container.appendChild(separator);
+        }
+
+        const isLast = index === config.breadcrumb.length - 1;
+
+        if (item.route && !isLast) {
+
+            const link = document.createElement('button');
+
+            link.type = 'button';
+            link.className = 'breadcrumb-link';
+            link.textContent = item.label;
+
+            link.addEventListener('click', () => {
+                navigateTo(item.route);
+            });
+
+            container.appendChild(link);
+
+        } else {
+
+            const element = document.createElement('span');
+
+            element.className = 'breadcrumb-item current';
+            element.textContent = item.label;
+
+            container.appendChild(element);
+        }
+
+    });
+
+}
+
+
+let frameController = null;
+
+
+// =====================================
+// UPDATE ACTIVE MENU
+// =====================================
+
+
+function updateActiveMenu(route) {
+
+    // Remove old active states
+    document.querySelectorAll('.sidebar-menu .menu-item')
+        .forEach(item => {
+            item.classList.remove('active');
+        });
+
+    // Find current route
+    const activeLink = document.querySelector(
+        `.sidebar-menu a[data-route="${route}"]`
+    );
+
+    if (!activeLink) return;
+
+    // Activate current item
+    const activeItem = activeLink.closest('.menu-item');
+
+    if (activeItem) {
+        activeItem.classList.add('active');
+    }
+
+    // Open all parent submenus
+    let parent = activeItem?.parentElement;
+
+    while (parent) {
+
+        if (parent.classList?.contains('has-submenu')) {
+            parent.classList.add('open');
+        }
+
+        parent = parent.parentElement;
+    }
+}
+
+// =====================================
+// NAVIGATION
+// =====================================
+
+
+function navigateTo(route, updateHistory = true) {
+
+    const page = routeMap[route];
+
+    if (!page) {
+        console.error('Unknown route:', route);
+        return;
+    }
+
+    // Avoid unnecessary reload
+    const currentRoute = history.state?.route;
+
+    if (currentRoute === route && !updateHistory) {
+        updateActiveMenu(route);
+        updateBreadcrumb(route);
+        return;
+    }
+
+    // Load application
+    contentFrame.src = page;
+
+    // Update browser history
     if (updateHistory) {
         history.pushState({ route }, '', route);
     }
 
-    // Активно меню
-    document.querySelectorAll('[data-route]').forEach(link => {
-        link.classList.toggle(
-            'active',
-            link.dataset.route === route
-        );
-    });
+    // Update interface
+    updateActiveMenu(route);
+    updateBreadcrumb(route);
 }
 
-// Клик върху меню
-document.querySelectorAll('[data-route]').forEach(link => {
+// =====================================
+// MAIN INDEX NAVIGATION
+// =====================================
 
-    link.addEventListener('click', function(event) {
+document.addEventListener('click', function(event) {
 
-        event.preventDefault();
+    const link = event.target.closest('a[data-route]');
 
-        const route = this.dataset.route;
+    if (!link) return;
 
-        loadRoute(route);
+    event.preventDefault();
 
-    });
-
-});
-
-// Back / Forward в браузъра
-window.addEventListener('popstate', function() {
-
-    const route = location.pathname;
-
-    loadRoute(route, false);
+    navigateTo(link.dataset.route);
 
 });
 
-// Директно отваряне на URL
+
+// =====================================
+// IFRAME NAVIGATION
+// Dashboard and other applications
+// =====================================
+
+contentFrame.addEventListener('load', function() {
+
+    if (frameController) {
+        frameController.abort();
+    }
+
+    frameController = new AbortController();
+
+    try {
+
+        const frameDocument = contentFrame.contentDocument;
+
+        if (!frameDocument) return;
+
+        frameDocument.addEventListener('click', function(event) {
+
+            const link = event.target.closest('a[data-route]');
+
+            if (!link) return;
+
+            event.preventDefault();
+
+            navigateTo(link.dataset.route);
+
+        }, {
+            signal: frameController.signal
+        });
+
+    } catch (error) {
+
+        console.error('Iframe navigation error:', error);
+
+    }
+
+});
+
+
+// =====================================
+// BROWSER BACK / FORWARD
+// =====================================
+
+window.addEventListener('popstate', function(event) {
+
+    const route = event.state?.route || '/dashboard';
+
+    navigateTo(route, false);
+
+});
+
+
+// =====================================
+// INITIAL ROUTE
+// =====================================
+
 const initialRoute = routeMap[location.pathname]
     ? location.pathname
     : '/dashboard';
 
-loadRoute(initialRoute, false);
+navigateTo(initialRoute, false);
+
+history.replaceState(
+    { route: initialRoute },
+    '',
+    initialRoute
+);
